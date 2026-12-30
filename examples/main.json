@@ -1,0 +1,189 @@
+{
+  "inputs": {
+    "node_modules/preact/dist/preact.mjs": {
+      "bytes": 12064,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/marked/lib/marked.esm.js": {
+      "bytes": 74432,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/highlight.js/lib/core.js": {
+      "bytes": 76547,
+      "imports": [],
+      "format": "cjs"
+    },
+    "node_modules/highlight.js/es/core.js": {
+      "bytes": 202,
+      "imports": [
+        {
+          "path": "node_modules/highlight.js/lib/core.js",
+          "kind": "import-statement",
+          "original": "../lib/core.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "node_modules/highlight.js/es/languages/javascript.js": {
+      "bytes": 18473,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/highlight.js/es/languages/typescript.js": {
+      "bytes": 22944,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/highlight.js/es/languages/css.js": {
+      "bytes": 26323,
+      "imports": [],
+      "format": "esm"
+    },
+    "node_modules/highlight.js/es/languages/xml.js": {
+      "bytes": 6891,
+      "imports": [],
+      "format": "esm"
+    },
+    "examples/editor/highlight.ts": {
+      "bytes": 517,
+      "imports": [
+        {
+          "path": "node_modules/highlight.js/es/core.js",
+          "kind": "import-statement",
+          "original": "highlight.js/lib/core"
+        },
+        {
+          "path": "node_modules/highlight.js/es/languages/javascript.js",
+          "kind": "import-statement",
+          "original": "highlight.js/lib/languages/javascript"
+        },
+        {
+          "path": "node_modules/highlight.js/es/languages/typescript.js",
+          "kind": "import-statement",
+          "original": "highlight.js/lib/languages/typescript"
+        },
+        {
+          "path": "node_modules/highlight.js/es/languages/css.js",
+          "kind": "import-statement",
+          "original": "highlight.js/lib/languages/css"
+        },
+        {
+          "path": "node_modules/highlight.js/es/languages/xml.js",
+          "kind": "import-statement",
+          "original": "highlight.js/lib/languages/xml"
+        }
+      ],
+      "format": "esm"
+    },
+    "examples/editor/render.ts": {
+      "bytes": 252,
+      "imports": [
+        {
+          "path": "node_modules/marked/lib/marked.esm.js",
+          "kind": "import-statement",
+          "original": "marked"
+        },
+        {
+          "path": "examples/editor/highlight.ts",
+          "kind": "dynamic-import",
+          "original": "./highlight"
+        }
+      ],
+      "format": "esm"
+    },
+    "examples/editor/main.ts": {
+      "bytes": 430,
+      "imports": [
+        {
+          "path": "node_modules/preact/dist/preact.mjs",
+          "kind": "import-statement",
+          "original": "preact"
+        },
+        {
+          "path": "examples/editor/render.ts",
+          "kind": "import-statement",
+          "original": "./render"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "build/main.js": {
+      "imports": [
+        {
+          "path": "build/chunk-SQE76S5B.js",
+          "kind": "import-statement"
+        },
+        {
+          "path": "build/highlight-UL7EIBNQ.js",
+          "kind": "dynamic-import"
+        }
+      ],
+      "exports": [],
+      "entryPoint": "examples/editor/main.ts",
+      "inputs": {
+        "node_modules/preact/dist/preact.mjs": {
+          "bytesInOutput": 10966
+        },
+        "node_modules/marked/lib/marked.esm.js": {
+          "bytesInOutput": 73809
+        },
+        "examples/editor/render.ts": {
+          "bytesInOutput": 133
+        },
+        "examples/editor/main.ts": {
+          "bytesInOutput": 248
+        }
+      },
+      "bytes": 85185
+    },
+    "build/highlight-UL7EIBNQ.js": {
+      "imports": [
+        {
+          "path": "build/chunk-SQE76S5B.js",
+          "kind": "import-statement"
+        }
+      ],
+      "exports": [
+        "colorize"
+      ],
+      "entryPoint": "examples/editor/highlight.ts",
+      "inputs": {
+        "node_modules/highlight.js/lib/core.js": {
+          "bytesInOutput": 20522
+        },
+        "node_modules/highlight.js/es/core.js": {
+          "bytesInOutput": 36
+        },
+        "node_modules/highlight.js/es/languages/javascript.js": {
+          "bytesInOutput": 6697
+        },
+        "node_modules/highlight.js/es/languages/typescript.js": {
+          "bytesInOutput": 8228
+        },
+        "node_modules/highlight.js/es/languages/css.js": {
+          "bytesInOutput": 16123
+        },
+        "node_modules/highlight.js/es/languages/xml.js": {
+          "bytesInOutput": 1849
+        },
+        "examples/editor/highlight.ts": {
+          "bytesInOutput": 182
+        }
+      },
+      "bytes": 53710
+    },
+    "build/chunk-SQE76S5B.js": {
+      "imports": [],
+      "exports": [
+        "a",
+        "b"
+      ],
+      "inputs": {},
+      "bytes": 577
+    }
+  }
+}

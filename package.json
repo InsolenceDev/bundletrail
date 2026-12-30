@@ -1,0 +1,38 @@
+{
+  "name": "bundletrail",
+  "version": "1.0.0",
+  "description": "Trace esbuild imports and guard initial and lazy bundle budgets in CI.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "bundletrail": "./bin/bundletrail.js"
+  },
+  "exports": "./src/core.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/InsolenceDev/bundletrail.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "npm run build && node scripts/serve.js",
+    "test": "node --test",
+    "example": "node scripts/example.js",
+    "test:browser": "node scripts/browser.js",
+    "format": "prettier --write src scripts test bin"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/manrope": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "esbuild": "0.28.2",
+    "highlight.js": "11.13.0",
+    "marked": "18.4.5",
+    "preact": "11.3.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}
