@@ -46,6 +46,9 @@ test('distinguishes bad input and invalid options from over-budget comparisons',
     compare('--format', 'xml'),
     compare('--max-total', '12%'),
     compare('--max-growth', '1', '--max-growth=100000'),
+    compare('--max-growth', '10kB', '--help'),
+    compare('-h'),
+    run('--help', '--format', 'json'),
     compare('--format', 'json', '--format', 'markdown'),
   ]) {
     assert.equal(r.status, 2)

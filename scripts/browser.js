@@ -7,6 +7,12 @@ import next from '../examples/feature.json' with { type: 'json' }
 await run(async ({ page, context, get, click, download, fit, scan }) => {
   const text = (id) => get(id).textContent()
   const select = (phase) => page.locator('[data-phase="' + phase + '"]').click()
+  async function openOutputs() {
+    await page.locator('#outputs summary').click()
+    // The native details element queues a toggle event after the click.
+    // Wait for the lazy list to render before reading its contents.
+    await get('chunks').locator('h3').first().waitFor()
+  }
   const data = (name, meta) => ({
     name,
     mimeType: 'application/json',
@@ -32,7 +38,7 @@ await run(async ({ page, context, get, click, download, fit, scan }) => {
   )
   await select('lazy')
   assert.equal(await text('revision'), 'Base build')
-  await page.locator('#outputs summary').click()
+  await openOutputs()
   assert.match(await text('chunks'), /build\/highlight-/)
   await click('export')
   const md = await download('markdown')
@@ -117,7 +123,7 @@ await run(async ({ page, context, get, click, download, fit, scan }) => {
   await get('next-file').setInputFiles(data('next.json', next))
   await click('compare')
   await get('loader').waitFor({ state: 'hidden' })
-  await page.locator('#outputs summary').click()
+  await openOutputs()
   const more = page.getByRole('button', { name: 'Show more Base files' })
   const files = get('chunks').locator('h3, .chunk code:first-child, button')
   const { before, after } = compare(many, next).phases.initial.outputs

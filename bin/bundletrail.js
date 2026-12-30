@@ -47,6 +47,7 @@ async function main() {
   const flags = tokens.filter((token) => token.kind === 'option').map((token) => token.name)
   if (new Set(flags).size !== flags.length) throw new Error('Supply each option only once.')
   if (values.help) {
+    if (tokens.length !== 1) throw new Error('Use --help on its own, without comparison options.')
     console.log(usage)
     return
   }
