@@ -1,10 +1,31 @@
-# Bundletrail
+<p align="center">
+  <img src="docs/hero.svg" alt="bundletrail — Trace esbuild imports and guard initial and lazy bundle budgets in CI" width="100%" />
+</p>
 
-[Open the demo](https://insolencedev.github.io/bundletrail/) · [See the example builds](examples/) · [Test runs](https://github.com/InsolenceDev/bundletrail/actions/workflows/pages.yml)
+<p align="center">
+  <a href="https://github.com/InsolenceDev/bundletrail/actions/workflows/pages.yml">
+    <img src="https://github.com/InsolenceDev/bundletrail/actions/workflows/pages.yml/badge.svg" alt="CI status" />
+  </a>
+  <a href="https://insolencedev.github.io/bundletrail/">
+    <img src="https://img.shields.io/badge/live%20demo-bundle%20inspector-4f46e5?style=flat-square" alt="Live Bundle Inspector" />
+  </a>
+  <a href="https://github.com/InsolenceDev/bundletrail/releases/tag/v1.0.0">
+    <img src="https://img.shields.io/badge/release-v1.0.0-38bdf8?style=flat-square" alt="Release v1.0.0" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-34d399?style=flat-square" alt="MIT License" />
+  </a>
+</p>
+
+[Open the demo](https://insolencedev.github.io/bundletrail/) · [Desktop preview](docs/preview.png) · [Mobile preview](docs/mobile.png) · [See the example builds](examples/) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [Test runs](https://github.com/InsolenceDev/bundletrail/actions/workflows/pages.yml)
 
 **A smaller build can still ship more JavaScript at startup.** Bundletrail compares two [esbuild metafiles](https://esbuild.github.io/api/#metafile), traces the imports behind the change and enforces byte budgets in CI.
 
-[![Bundletrail identifies a static import that moved Highlight.js into the initial load](docs/preview.png)](https://insolencedev.github.io/bundletrail/)
+<p align="center">
+  <a href="https://insolencedev.github.io/bundletrail/">
+    <img src="docs/demo.gif" alt="Recorded Bundletrail browser walkthrough tracing static import bloat from highlight.js, comparing base lazy chunks, filtering contributors, configuring byte budgets, and generating CLI flags." width="900" />
+  </a>
+</p>
 
 ## Reproduce the regression
 

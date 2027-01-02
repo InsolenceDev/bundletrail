@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="bundletrail — Trace esbuild imports and guard initial and lazy bundle budgets in CI">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070c1a" />
+      <stop offset="52%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#111026" />
+    </linearGradient>
+    <radialGradient id="glow-royal" cx="18%" cy="22%" r="54%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow-crimson" cx="84%" cy="68%" r="46%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="flame-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="55%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#fb923c" />
+    </linearGradient>
+    <pattern id="grid-pat" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+    <clipPath id="flame-clip">
+      <rect x="308" y="82" width="160" height="18" rx="4" />
+    </clipPath>
+    <style>
+      .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace; }
+      .over-pulse { animation: overBeat 2.2s ease-in-out infinite; }
+      .flame-pulse { animation: flameGlow 2.4s ease-in-out infinite; }
+      .flame-sweep { animation: sweepLight 2.4s ease-in-out infinite; }
+      .trail-flow { stroke-dasharray: 5 9; animation: trailDash 1.5s linear infinite; }
+      .hot-dot { animation: hotBeat 2.0s ease-in-out infinite; }
+      @keyframes overBeat {
+        0%, 100% { opacity: 0.78; }
+        50% { opacity: 1; }
+      }
+      @keyframes flameGlow {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; }
+      }
+      @keyframes sweepLight {
+        0% { transform: translateX(-40px); opacity: 0; }
+        35% { opacity: 0.65; }
+        100% { transform: translateX(170px); opacity: 0; }
+      }
+      @keyframes trailDash {
+        from { stroke-dashoffset: 28; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes hotBeat {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .over-pulse, .flame-pulse, .flame-sweep, .trail-flow, .hot-dot {
+          animation: none !important;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Dark card shell -->
+  <rect width="1200" height="340" rx="18" fill="url(#bg-grad)" />
+  <rect width="1200" height="340" rx="18" fill="url(#grid-pat)" />
+  <rect width="1200" height="340" rx="18" fill="url(#glow-royal)" />
+  <rect width="1200" height="340" rx="18" fill="url(#glow-crimson)" />
+  <rect x="1" y="1" width="1198" height="338" rx="17" fill="none" stroke="#1e293b" stroke-width="2" />
+
+  <!-- Left brand column -->
+  <g transform="translate(44, 40)">
+    <!-- Emblem matching src/mark.svg -->
+    <g transform="scale(1.2)">
+      <path fill="#4f46e5" d="M2 5h9c11 0 10 13 20 13h7v8h-7c-15 0-14-13-21-13H2z" />
+      <path fill="#14b8a6" d="M2 19h8c9 0 11 10 19 10h9v7h-9c-13 0-13-10-20-10H2z" />
+      <path fill="#f43f5e" d="M22 5h16v8H30c-4 0-6-3-8-8" />
+    </g>
+
+    <text x="64" y="19" class="mono" font-size="12" font-weight="700" letter-spacing="1.4" fill="#a5b4fc">ESBUILD IMPORT-TRAIL &amp; BUDGET GUARD</text>
+    <text x="64" y="40" class="mono" font-size="12" font-weight="600" fill="#94a3b8">Node 24+ · 0 Runtime Deps · CI Gate · MIT</text>
+
+    <text x="0" y="106" class="sans" font-size="48" font-weight="800" letter-spacing="-1.2" fill="#f8fafc">bundletrail</text>
+    <text x="0" y="138" class="sans" font-size="15.5" font-weight="500" fill="#cbd5e1">Trace esbuild static imports that bloat initial startup</text>
+    <text x="0" y="161" class="sans" font-size="15.5" font-weight="500" fill="#cbd5e1">load, compare phases, and enforce byte budgets in CI.</text>
+
+    <!-- Feature pills -->
+    <g class="mono" font-size="12" font-weight="600">
+      <rect x="0" y="184" width="242" height="30" rx="8" fill="#0b2621" stroke="#34d399" stroke-opacity="0.55" />
+      <text x="121" y="203" text-anchor="middle" fill="#6ee7b7">0 Runtime Dependencies</text>
+
+      <rect x="254" y="184" width="242" height="30" rx="8" fill="#2a121f" stroke="#fb7185" stroke-opacity="0.6" />
+      <text x="375" y="203" text-anchor="middle" fill="#fda4af">Initial +53.7 kB Caught</text>
+
+      <rect x="0" y="224" width="242" height="30" rx="8" fill="#171636" stroke="#818cf8" stroke-opacity="0.6" />
+      <text x="121" y="243" text-anchor="middle" fill="#c7d2fe">--max-growth 10kB</text>
+
+      <rect x="254" y="224" width="242" height="30" rx="8" fill="#0b2526" stroke="#2dd4bf" stroke-opacity="0.55" />
+      <text x="375" y="243" text-anchor="middle" fill="#5eead4">Offline Metafile UI</text>
+    </g>
+  </g>
+
+  <!-- Right animated import-chain size flame panel -->
+  <g transform="translate(572, 34)">
+    <rect x="0" y="0" width="584" height="264" rx="14" fill="#0b1224" stroke="#24325c" stroke-width="1.5" />
+    <text x="18" y="27" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.0" fill="#a5b4fc">LOAD SHIFT · main.json -&gt; feature.json</text>
+    <rect class="over-pulse" x="422" y="11" width="144" height="23" rx="11.5" fill="#2d121f" stroke="#fb7185" stroke-opacity="0.7" />
+    <text x="494" y="26.5" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#fda4af">OVER BY +43.7 kB</text>
+
+    <!-- Base vs Next flame proportion card -->
+    <rect x="18" y="42" width="548" height="72" rx="8" fill="#101933" stroke="#223059" />
+    <!-- Base bar -->
+    <text x="30" y="65" class="mono" font-size="11" font-weight="700" fill="#cbd5e1">Base</text>
+    <rect x="74" y="52" width="230" height="18" rx="4" fill="#4f46e5" />
+    <text x="189" y="64.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#eef2ff">Initial 85.8 kB</text>
+    <rect x="308" y="52" width="160" height="18" rx="4" fill="#0d9488" />
+    <text x="388" y="64.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ccfbf1">Lazy 53.7 kB</text>
+    <text x="554" y="65" text-anchor="end" class="mono" font-size="10.5" fill="#94a3b8">139.5 kB</text>
+
+    <!-- Next bar with animated flame bloat segment -->
+    <text x="30" y="95" class="mono" font-size="11" font-weight="700" fill="#fda4af">Next</text>
+    <rect x="74" y="82" width="230" height="18" rx="4" fill="#4f46e5" />
+    <text x="189" y="94.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#eef2ff">Initial 85.8 kB</text>
+    <rect class="flame-pulse" x="308" y="82" width="160" height="18" rx="4" fill="url(#flame-grad)" />
+    <g clip-path="url(#flame-clip)">
+      <rect class="flame-sweep" x="308" y="82" width="46" height="18" fill="#ffe4e6" />
+    </g>
+    <text x="388" y="94.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#ffffff">+53.7 kB moved</text>
+    <text x="554" y="95" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#fda4af">Lazy 0 B</text>
+
+    <!-- Import chain trace box -->
+    <rect x="18" y="124" width="548" height="106" rx="8" fill="#0d152b" stroke="#1f2c52" />
+    <text x="30" y="144" class="mono" font-size="11" font-weight="700" fill="#cbd5e1">IMPORT TRAIL · highlight.js (+53,528 B)</text>
+    <rect x="406" y="131" width="148" height="19" rx="9.5" fill="#2e1222" stroke="#fb7185" stroke-opacity="0.6" />
+    <text x="480" y="144" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#fda4af">import() -&gt; static</text>
+
+    <!-- Animated vertical chain connector -->
+    <line x1="38" y1="164" x2="38" y2="212" stroke="#4f46e5" stroke-opacity="0.35" stroke-width="2" />
+    <line class="trail-flow" x1="38" y1="164" x2="38" y2="212" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
+
+    <!-- Chain nodes -->
+    <circle cx="38" cy="164" r="4.5" fill="#818cf8" />
+    <text x="54" y="168" class="mono" font-size="11.5" fill="#e2e8f0">examples/editor/main.ts</text>
+    <text x="552" y="168" text-anchor="end" class="mono" font-size="10.5" fill="#94a3b8">entry</text>
+
+    <circle class="hot-dot" cx="38" cy="188" r="5" fill="#fb7185" />
+    <text x="54" y="192" class="mono" font-size="11.5" font-weight="700" fill="#fda4af">examples/editor/render.ts</text>
+    <text x="552" y="192" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#fb923c">static import added</text>
+
+    <circle cx="38" cy="212" r="4.5" fill="#f43f5e" />
+    <text x="54" y="216" class="mono" font-size="11.5" fill="#cbd5e1">highlight.ts -&gt; node_modules/highlight.js/es/core.js</text>
+
+    <text x="18" y="250" class="mono" font-size="10.5" fill="#94a3b8">$ bundletrail examples/main.json examples/feature.json --max-growth 10kB</text>
+  </g>
+
+  <!-- Footer strip -->
+  <text x="44" y="320" class="mono" font-size="12" fill="#64748b">github.com/InsolenceDev/bundletrail · Zero Runtime Deps · esbuild Metafiles · MIT</text>
+</svg>
